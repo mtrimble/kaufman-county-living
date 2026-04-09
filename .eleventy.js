@@ -2,6 +2,10 @@ const { DateTime } = require("luxon");
 
 module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/assets");
+  eleventyConfig.addPassthroughCopy("src/robots.txt");
+
+  // Include .njk and .txt in template formats
+  eleventyConfig.addTemplateFormats(["njk", "html", "md", "txt"]);
 
   eleventyConfig.addFilter("readableDate", dateObj => {
     if (!dateObj) return "";

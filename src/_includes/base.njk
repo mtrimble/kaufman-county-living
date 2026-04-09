@@ -6,19 +6,34 @@
   <title>{{ title if title else "Kaufman County Living — Your Complete Guide to Kaufman County, Texas" }}</title>
   <meta name="description" content="{{ description if description else 'The ultimate resource for moving to Kaufman County, TX. Explore Forney, Heath, Terrell, Sunnyvale and more. News, schools, real estate, and community guides.' }}">
   <meta name="robots" content="index, follow">
+  <meta name="author" content="Kaufman County Living">
   <link rel="canonical" href="{{ site.url }}{{ canonicalUrl if canonicalUrl else page.url }}">
+
+  <!-- Keywords (local SEO) -->
+  <meta name="keywords" content="{{ keywords if keywords else 'Kaufman County Texas, moving to Forney TX, Forney Texas real estate, Kaufman County schools, Forney ISD, Heath Texas homes, living in Kaufman County, Kaufman County neighborhoods, Kaufman County news, moving to DFW suburbs' }}">
+
+  <!-- Geo / Local SEO -->
+  <meta name="geo.region" content="US-TX">
+  <meta name="geo.placename" content="Kaufman County, Texas">
+  <meta name="geo.position" content="32.5890;-96.3089">
+  <meta name="ICBM" content="32.5890, -96.3089">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{{ title if title else 'Kaufman County Living' }}">
-  <meta property="og:description" content="{{ description if description else 'The ultimate resource for moving to Kaufman County, TX.' }}">
+  <meta property="og:title" content="{{ title if title else 'Kaufman County Living — Your Complete Guide to Kaufman County, TX' }}">
+  <meta property="og:description" content="{{ description if description else 'The ultimate resource for moving to Kaufman County, TX. Forney, Heath, Terrell, Sunnyvale — news, schools, real estate guides.' }}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
   <meta property="og:site_name" content="Kaufman County Living">
+  <meta property="og:image" content="{{ site.url }}/assets/images/og-default.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ title if title else 'Kaufman County Living' }}">
   <meta name="twitter:description" content="{{ description if description else 'The ultimate resource for moving to Kaufman County, TX.' }}">
+  <meta name="twitter:image" content="{{ site.url }}/assets/images/og-default.jpg">
 
   <!-- Fonts: Playfair Display (newspaper headlines) + Source Sans 3 (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,10 +43,13 @@
   <!-- Stylesheet -->
   <link rel="stylesheet" href="/assets/css/styles.css">
 
+  <!-- Favicon placeholder -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.adsenseId }}" crossorigin="anonymous"></script>
 
-  <!-- Schema.org WebSite -->
+  <!-- Schema.org: WebSite + Local coverage -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,6 +57,7 @@
     "name": "Kaufman County Living",
     "url": "{{ site.url }}",
     "description": "{{ site.description }}",
+    "inLanguage": "en-US",
     "potentialAction": {
       "@type": "SearchAction",
       "target": "{{ site.url }}/news/?q={search_term_string}",
@@ -46,6 +65,123 @@
     }
   }
   </script>
+
+  <!-- Schema.org: NewsMediaOrganization (helps Google News eligibility) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "NewsMediaOrganization",
+    "name": "Kaufman County Living",
+    "url": "{{ site.url }}",
+    "description": "Local news aggregator and relocation guide for Kaufman County, Texas",
+    "areaServed": {
+      "@type": "AdministrativeArea",
+      "name": "Kaufman County",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Texas"
+      }
+    },
+    "foundingLocation": {
+      "@type": "Place",
+      "name": "Forney, TX"
+    }
+  }
+  </script>
+
+  {% if page.url != "/" %}
+  <!-- BreadcrumbList schema for inner pages -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "{{ site.url }}/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "{{ title if title else 'Page' }}",
+        "item": "{{ site.url }}{{ page.url }}"
+      }
+    ]
+  }
+  </script>
+  {% endif %}
+
+  {% if page.url == "/faq/" %}
+  <!-- FAQPage schema — helps generate rich snippets in Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is Kaufman County a good place to live?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes — Kaufman County consistently ranks among the fastest-growing counties in Texas and the nation, driven by families seeking affordable housing with good schools and easy access to the Dallas job market. Key benefits include affordable new construction homes, no state income tax, growing school districts, and a strong community feel."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How far is Forney from Dallas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Forney is approximately 25 miles east of downtown Dallas via I-20. Off-peak, the drive takes 30–40 minutes. During rush hour, expect 45–75 minutes due to congestion near the I-20/I-635 interchange."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the best school districts in Kaufman County?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The highest-rated school districts serving Kaufman County are Sunnyvale ISD (9-10/10), Rockwall ISD which serves Heath residents (8-9/10), and Forney ISD (6-7/10), which is one of the fastest-growing districts in Texas while maintaining above-average academic performance."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the median home price in Kaufman County?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The median home sale price in Kaufman County is approximately $345,000 as of 2025, with significant variation by community. Heath ranges from $450K–$1.2M+, Forney from $280K–$550K, and Kaufman city offers the most affordable options from $160K–$350K."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are property taxes high in Kaufman County?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Texas property taxes are among the highest in the nation. In Kaufman County, expect an effective rate of 2.1–2.5% of your home's assessed value annually. On a $345,000 home, that is approximately $7,200–$8,600 per year. Texas has no state income tax, which partially offsets this for many households."
+        }
+      }
+    ]
+  }
+  </script>
+  {% endif %}
+
+  {% if page.url == "/real-estate/" %}
+  <!-- RealEstateListing aggregate schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateListing",
+    "name": "Kaufman County Real Estate Market Guide",
+    "description": "Comprehensive guide to buying a home in Kaufman County, Texas. Market data, master-planned communities, and builder comparisons.",
+    "url": "{{ site.url }}/real-estate/",
+    "areaServed": {
+      "@type": "AdministrativeArea",
+      "name": "Kaufman County, Texas"
+    }
+  }
+  </script>
+  {% endif %}
+
 </head>
 <body>
 
@@ -68,9 +204,8 @@
         toggle.setAttribute('aria-expanded', menu.classList.contains('nav-menu--open'));
       });
     }
-    // Close menu on outside click
     document.addEventListener('click', function(e) {
-      if (menu && !menu.contains(e.target) && !toggle.contains(e.target)) {
+      if (menu && toggle && !menu.contains(e.target) && !toggle.contains(e.target)) {
         menu.classList.remove('nav-menu--open');
       }
     });
