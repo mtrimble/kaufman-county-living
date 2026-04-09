@@ -1,0 +1,413 @@
+---
+layout: base.njk
+title: "Kaufman County Living - Your Complete Guide to Moving to Kaufman County, TX"
+description: "The ultimate resource for moving to Kaufman County, Texas. Explore Forney, Heath, Terrell, Kaufman, Sunnyvale, and more. News, schools, real estate, cost of living, and community guides."
+canonicalUrl: "/"
+---
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero__overlay"></div>
+  <div class="hero__content container">
+    <div class="hero__badge">📍 Kaufman County, Texas</div>
+    <h1 class="hero__title">The Ultimate Guide to<br><span class="hero__title--accent">Kaufman County Living</span></h1>
+    <p class="hero__subtitle">Everything you need to know about moving to one of America's fastest-growing counties — just 25 miles east of Dallas.</p>
+    <div class="hero__actions">
+      <a href="/neighborhoods/" class="btn btn--primary btn--lg">Explore Neighborhoods</a>
+      <a href="/real-estate/" class="btn btn--outline btn--lg">View Real Estate</a>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK STATS BAR -->
+<section class="stats-bar">
+  <div class="container">
+    <div class="stats-bar__grid">
+      <div class="stats-bar__item">
+        <span class="stats-bar__number">185,000+</span>
+        <span class="stats-bar__label">County Population</span>
+      </div>
+      <div class="stats-bar__item">
+        <span class="stats-bar__number">#1</span>
+        <span class="stats-bar__label">Fastest Growing in TX</span>
+      </div>
+      <div class="stats-bar__item">
+        <span class="stats-bar__number">$345K</span>
+        <span class="stats-bar__label">Median Home Price</span>
+      </div>
+      <div class="stats-bar__item">
+        <span class="stats-bar__number">25 mi</span>
+        <span class="stats-bar__label">to Downtown Dallas</span>
+      </div>
+      <div class="stats-bar__item">
+        <span class="stats-bar__number">0%</span>
+        <span class="stats-bar__label">State Income Tax</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AD UNIT - LEADERBOARD BELOW HERO -->
+<div class="container ad-container">
+  {% set adType = "leaderboard" %}
+  {% include "ad-unit.njk" %}
+</div>
+
+<!-- LATEST NEWS SECTION -->
+<section class="section section--news">
+  <div class="container">
+    <div class="section__header">
+      <h2 class="section__title">Latest Kaufman County News</h2>
+      <p class="section__subtitle">Auto-updated every 2 days from local and regional news sources</p>
+      <a href="/news/" class="section__link">View all news →</a>
+    </div>
+
+    {% if news and news.length > 0 %}
+    <div class="news-grid news-grid--featured">
+      {% for item in news | limit(6) %}
+      <article class="news-card news-card--category-{{ item.category }}">
+        <div class="news-card__category-tag">{{ item.category | replace("-", " ") | title }}</div>
+        <h3 class="news-card__title">
+          <a href="{{ item.link }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
+        </h3>
+        {% if item.summary %}
+        <p class="news-card__summary">{{ item.summary | truncate(120) }}</p>
+        {% endif %}
+        <div class="news-card__meta">
+          <span class="news-card__source">{{ item.source }}</span>
+          <span class="news-card__date">{{ item.pubDate | readableDate }}</span>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="notice notice--info">
+      <p>News articles are loaded during site builds. <a href="/news/">Visit the news page</a> for the latest updates from Kaufman County.</p>
+    </div>
+    {% endif %}
+
+    <div class="section__footer">
+      <a href="/news/" class="btn btn--secondary">See All Kaufman County News</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY KAUFMAN COUNTY SECTION -->
+<section class="section section--why bg-light">
+  <div class="container">
+    <div class="section__header section__header--center">
+      <h2 class="section__title">Why People Are Moving to Kaufman County</h2>
+      <p class="section__subtitle">Discover what makes this one of the most sought-after destinations in North Texas</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-card__icon">🏠</div>
+        <h3 class="why-card__title">Affordable Homes</h3>
+        <p class="why-card__text">Median home prices 20-30% below Dallas proper, with brand-new master-planned communities offering modern amenities and top-tier finishes.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card__icon">🚗</div>
+        <h3 class="why-card__title">Easy Dallas Access</h3>
+        <p class="why-card__text">Forney sits just 25 miles east of downtown Dallas on I-20. Most residents can reach major employment centers in 35–55 minutes.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card__icon">🎓</div>
+        <h3 class="why-card__title">Growing Schools</h3>
+        <p class="why-card__text">Multiple school districts serve the county, from rapidly expanding Forney ISD to top-rated Sunnyvale ISD and sought-after Rockwall ISD in Heath.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card__icon">💰</div>
+        <h3 class="why-card__title">No State Income Tax</h3>
+        <p class="why-card__text">Texas has no state income tax, keeping more money in your pocket. Combined with lower home prices, the value proposition is hard to beat.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card__icon">🌳</div>
+        <h3 class="why-card__title">Room to Grow</h3>
+        <p class="why-card__text">Spacious lots, master-planned communities with pools and trails, and wide-open spaces give families the room they need without sacrificing convenience.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-card__icon">🏘️</div>
+        <h3 class="why-card__title">Strong Community</h3>
+        <p class="why-card__text">Small-town friendliness with big-city amenities. Active HOA communities, youth sports, local events, and a genuine sense of neighborhood belonging.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEIGHBORHOODS PREVIEW -->
+<section class="section section--neighborhoods">
+  <div class="container">
+    <div class="section__header">
+      <h2 class="section__title">Explore the Neighborhoods</h2>
+      <p class="section__subtitle">From lakefront luxury to new-build affordability — find your perfect community</p>
+      <a href="/neighborhoods/" class="section__link">View all neighborhoods →</a>
+    </div>
+    <div class="neighborhood-preview-grid">
+
+      {% for hood in neighborhoods | limit(6) %}
+      <a href="/neighborhoods/#{{ hood.slug }}" class="neighborhood-card">
+        <div class="neighborhood-card__vibe-tag">{{ hood.vibe }}</div>
+        <h3 class="neighborhood-card__name">{{ hood.name }}</h3>
+        <div class="neighborhood-card__price">From {{ hood.priceRange }}</div>
+        <div class="neighborhood-card__details">
+          <span>📏 {{ hood.distanceToDallas }} to Dallas</span>
+          <span>🎓 {{ hood.schoolDistrict }}</span>
+        </div>
+        <ul class="neighborhood-card__highlights">
+          {% for h in hood.highlights | limit(3) %}
+          <li>{{ h }}</li>
+          {% endfor %}
+        </ul>
+        <span class="neighborhood-card__cta">Learn more →</span>
+      </a>
+      {% endfor %}
+
+    </div>
+    <div class="section__footer">
+      <a href="/neighborhoods/" class="btn btn--secondary">Full Neighborhood Guide</a>
+    </div>
+  </div>
+</section>
+
+<!-- AD UNIT - MID-PAGE RECTANGLE -->
+<div class="container ad-container">
+  {% set adType = "rectangle" %}
+  {% include "ad-unit.njk" %}
+</div>
+
+<!-- SCHOOLS SNAPSHOT -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="content-sidebar-layout">
+      <div class="content-main">
+        <h2 class="section__title">Schools in Kaufman County</h2>
+        <p class="lead">Multiple school districts serve Kaufman County, ranging from large rapidly-growing districts to small, highly-rated community schools. The right district depends on where you live.</p>
+
+        <div class="school-snapshot-grid">
+          {% for district in schools | limit(4) %}
+          <div class="school-snapshot-card">
+            <div class="school-snapshot-card__header">
+              <h3>{{ district.name }}</h3>
+              <div class="rating-badge rating-badge--{{ district.rating }}">{{ district.rating }}/10</div>
+            </div>
+            <p>{{ district.description | truncate(120) }}</p>
+            <div class="school-snapshot-card__stats">
+              <span>👥 {{ district.enrollment }} students</span>
+              <span>📍 {{ district.communities | join(", ") | truncate(40) }}</span>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <a href="/schools/" class="btn btn--primary">Full Schools Guide</a>
+      </div>
+      <aside class="content-sidebar">
+        <div class="sidebar-widget">
+          <h3 class="sidebar-widget__title">Quick School Facts</h3>
+          <ul class="sidebar-list">
+            <li>✅ Forney ISD — fastest-growing in TX</li>
+            <li>⭐ Sunnyvale ISD — 9/10 rating</li>
+            <li>🏫 Rockwall ISD serves Heath residents</li>
+            <li>📈 New campuses opening every year</li>
+            <li>🎯 Multiple magnet & CTE programs</li>
+            <li>🏆 Several districts above state avg</li>
+          </ul>
+        </div>
+        <div class="sidebar-widget sidebar-widget--cta">
+          <h3 class="sidebar-widget__title">School District Finder</h3>
+          <p>Not sure which district your home falls in? Check with your specific address using Texas TEA's district lookup tool.</p>
+          <a href="https://tealprod.tea.state.tx.us/tea.askted.web/Forms/Home.aspx" target="_blank" rel="noopener" class="btn btn--outline btn--sm">TEA District Lookup</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- REAL ESTATE SNAPSHOT -->
+<section class="section">
+  <div class="container">
+    <div class="section__header section__header--center">
+      <h2 class="section__title">Kaufman County Real Estate</h2>
+      <p class="section__subtitle">A market shaped by explosive growth, new construction, and Dallas overflow demand</p>
+    </div>
+
+    <div class="re-stats-row">
+      <div class="re-stat">
+        <div class="re-stat__value">$345K</div>
+        <div class="re-stat__label">Median Sale Price</div>
+      </div>
+      <div class="re-stat">
+        <div class="re-stat__value">38</div>
+        <div class="re-stat__label">Avg Days on Market</div>
+      </div>
+      <div class="re-stat">
+        <div class="re-stat__value">10+</div>
+        <div class="re-stat__label">Master-Planned Communities</div>
+      </div>
+      <div class="re-stat">
+        <div class="re-stat__value">8+</div>
+        <div class="re-stat__label">Major Home Builders</div>
+      </div>
+    </div>
+
+    <div class="callout callout--highlight">
+      <strong>New Construction Capital:</strong> Kaufman County is dominated by new construction. Major builders like D.R. Horton, Lennar, Highland Homes, and Pulte are actively building here, meaning you can often get a brand-new home for less than a used home in Dallas or the suburbs.
+    </div>
+
+    <a href="/real-estate/" class="btn btn--primary">Full Real Estate Guide</a>
+  </div>
+</section>
+
+<!-- COST OF LIVING TEASER -->
+<section class="section bg-navy text-white">
+  <div class="container">
+    <div class="col-2-layout">
+      <div>
+        <h2 class="section__title text-white">How Does the Cost of Living Stack Up?</h2>
+        <p class="lead text-white-muted">Kaufman County offers a compelling value vs. Dallas — lower home prices, comparable taxes, and no state income tax. Here's the quick comparison:</p>
+        <a href="/cost-of-living/" class="btn btn--orange">Full Cost of Living Analysis</a>
+      </div>
+      <div>
+        <table class="comparison-table comparison-table--dark">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Kaufman Co.</th>
+              <th>Dallas City</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Median Home</td>
+              <td class="highlight">$345K</td>
+              <td>$425K+</td>
+            </tr>
+            <tr>
+              <td>Property Tax Rate</td>
+              <td class="highlight">~2.2%</td>
+              <td>~2.4%</td>
+            </tr>
+            <tr>
+              <td>State Income Tax</td>
+              <td class="highlight">None</td>
+              <td>None</td>
+            </tr>
+            <tr>
+              <td>Cost of Living Index</td>
+              <td class="highlight">88–92</td>
+              <td>100–105</td>
+            </tr>
+            <tr>
+              <td>Commute to Dallas</td>
+              <td>35–60 min</td>
+              <td>Within city</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THINGS TO DO TEASER -->
+<section class="section">
+  <div class="container">
+    <div class="section__header section__header--center">
+      <h2 class="section__title">Things To Do in Kaufman County</h2>
+      <p class="section__subtitle">More than just a bedroom community — there's plenty to see and do locally</p>
+    </div>
+    <div class="activity-grid">
+      <div class="activity-card">
+        <div class="activity-card__icon">⛵</div>
+        <h3>Lake Ray Hubbard</h3>
+        <p>Boating, fishing, kayaking and stunning sunsets on one of DFW's largest lakes, right on the county's northwest border.</p>
+      </div>
+      <div class="activity-card">
+        <div class="activity-card__icon">🛍️</div>
+        <h3>Tanger Outlets — Terrell</h3>
+        <p>Major outlet mall on I-20 in Terrell with 60+ name-brand stores. One of the region's top shopping destinations.</p>
+      </div>
+      <div class="activity-card">
+        <div class="activity-card__icon">🏺</div>
+        <h3>Antique Capital of Texas</h3>
+        <p>Forney's historic designation brings dozens of antique dealers and boutique shops to the charming downtown area.</p>
+      </div>
+      <div class="activity-card">
+        <div class="activity-card__icon">🎪</div>
+        <h3>Canton First Monday</h3>
+        <p>Just 45 minutes east: the world's largest flea market draws hundreds of thousands of visitors every month.</p>
+      </div>
+      <div class="activity-card">
+        <div class="activity-card__icon">🎡</div>
+        <h3>Kaufman County Fair</h3>
+        <p>The annual county fair brings rides, livestock shows, live music, and community spirit to the county seat each year.</p>
+      </div>
+      <div class="activity-card">
+        <div class="activity-card__icon">🎣</div>
+        <h3>Cedar Creek Reservoir</h3>
+        <p>One of Texas's premier bass fishing lakes, located in southern Kaufman County with boat ramps and lakeside recreation.</p>
+      </div>
+    </div>
+    <div class="section__footer">
+      <a href="/things-to-do/" class="btn btn--secondary">All Things To Do</a>
+    </div>
+  </div>
+</section>
+
+<!-- AD UNIT - BOTTOM RECTANGLE -->
+<div class="container ad-container">
+  {% set adType = "rectangle" %}
+  {% include "ad-unit.njk" %}
+</div>
+
+<!-- FAQ TEASER -->
+<section class="section bg-light">
+  <div class="container">
+    <div class="section__header section__header--center">
+      <h2 class="section__title">Frequently Asked Questions</h2>
+      <p class="section__subtitle">The most common questions from people considering a move to Kaufman County</p>
+    </div>
+    <div class="faq-preview">
+      <details class="faq-item">
+        <summary class="faq-item__question">Is Kaufman County a good place to live?</summary>
+        <div class="faq-item__answer">
+          <p>Yes — Kaufman County consistently ranks among the fastest-growing counties in both Texas and the nation, driven by families seeking more affordable housing with good schools and easy access to the Dallas job market. The trade-off is longer commutes compared to living in Dallas itself, and Texas property taxes are higher than the national average.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-item__question">How far is Forney from Dallas?</summary>
+        <div class="faq-item__answer">
+          <p>Forney is approximately 25 miles east of downtown Dallas via I-20. Off-peak, the drive takes 30–40 minutes. During rush hour, expect 45–75 minutes or more, particularly near the I-20/I-635 interchange. Many residents work in Mesquite, Garland, or the east Dallas corridor, which shortens the commute significantly.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-item__question">What are the best neighborhoods in Kaufman County?</summary>
+        <div class="faq-item__answer">
+          <p>It depends on your priorities. For new-build affordability with great amenities, look at Devonshire, Travis Ranch, or Clements Ranch in Forney. For top-rated schools and upscale living, Heath (Rockwall ISD) and Sunnyvale are excellent. For the most affordable entry points, Kaufman city and Crandall offer good value.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-item__question">Are property taxes high in Kaufman County?</summary>
+        <div class="faq-item__answer">
+          <p>Texas property taxes are among the highest in the nation — expect an effective rate of 2.1–2.5% of your home's assessed value annually. On a $345,000 home, that's roughly $7,200–$8,600/year. However, Texas has no state income tax, which offsets this for many households, especially higher earners.</p>
+        </div>
+      </details>
+    </div>
+    <div class="section__footer">
+      <a href="/faq/" class="btn btn--secondary">View All FAQs</a>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER / STAY UPDATED -->
+<section class="section section--cta bg-orange">
+  <div class="container text-center">
+    <h2 class="section__title text-white">Stay Updated on Kaufman County</h2>
+    <p class="lead text-white-muted">This site automatically updates every 2 days with the latest local news, real estate trends, and community developments. Bookmark it and check back often.</p>
+    <div class="cta-badges">
+      <span class="cta-badge">🔄 Auto-updates every 2 days</span>
+      <span class="cta-badge">📰 Local news aggregated daily</span>
+      <span class="cta-badge">🏠 Real estate trends tracked</span>
+    </div>
+  </div>
+</section>

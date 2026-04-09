@@ -1,0 +1,169 @@
+---
+layout: base.njk
+title: "Kaufman County Schools - School District Guide for Families"
+description: "Complete guide to school districts in Kaufman County, TX. Compare Forney ISD, Sunnyvale ISD, Rockwall ISD, Kaufman ISD, Terrell ISD and more. Ratings, enrollment, programs and communities served."
+canonicalUrl: "/schools/"
+---
+
+<div class="page-hero page-hero--schools">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> → Schools</div>
+    <h1 class="page-title">Kaufman County School Districts</h1>
+    <p class="page-subtitle">Comprehensive guide for families evaluating schools before a move. Compare districts, ratings, programs, and which communities they serve.</p>
+  </div>
+</div>
+
+<div class="container page-container">
+
+  <!-- Important notice -->
+  <div class="notice notice--important">
+    <strong>⚠️ Always Verify Your District:</strong> School district boundaries can be complex and change over time. Before purchasing a home, always confirm which district your specific address falls under using the <a href="https://tealprod.tea.state.tx.us/tea.askted.web/Forms/Home.aspx" target="_blank" rel="noopener">Texas TEA School District Locator</a>.
+  </div>
+
+  <!-- Overview -->
+  <section class="content-section">
+    <h2>Schools Overview: What to Know</h2>
+    <p class="lead">Kaufman County is served by several school districts, each with its own character, strengths, and enrollment trajectory. The most critical factor: <strong>which district your specific home address falls under</strong> — which may surprise you, as district lines don't always follow city or neighborhood names.</p>
+    <div class="callout callout--tip">
+      <strong>Pro Tip for Buyers:</strong> In rapidly growing areas like Forney and Crandall, new subdivisions sometimes launch in one district and expand into another. Always ask your real estate agent to verify the school district for any specific lot or address before signing a contract.
+    </div>
+  </section>
+
+  <!-- Ad Unit -->
+  {% set adType = "leaderboard" %}
+  {% include "ad-unit.njk" %}
+
+  <!-- District Ratings Quick View -->
+  <section class="content-section">
+    <h2>District Ratings at a Glance</h2>
+    <div class="district-rating-grid">
+      {% for district in schools %}
+      <div class="district-rating-card">
+        <div class="district-rating-card__score rating-color--{{ district.rating }}">
+          <span class="score-number">{{ district.rating }}</span>
+          <span class="score-out-of">/10</span>
+        </div>
+        <div class="district-rating-card__info">
+          <h3>{{ district.name }}</h3>
+          <p>{{ district.communities | join(", ") }}</p>
+          <span class="growth-badge growth-badge--{{ district.growthStatus | replace(' ', '-') | lower }}">{{ district.growthStatus }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="source-note">Ratings based on GreatSchools.org composite scores. Always check the latest ratings directly at greatschools.org.</p>
+  </section>
+
+  <!-- Full District Profiles -->
+  <section class="content-section">
+    <h2>Full District Profiles</h2>
+
+    {% for district in schools %}
+    <article class="district-profile" id="{{ district.slug }}">
+      <div class="district-profile__header">
+        <h3 class="district-profile__name">{{ district.name }}</h3>
+        <div class="district-profile__badges">
+          <span class="badge badge--rating">⭐ {{ district.rating }}/10</span>
+          <span class="badge badge--enrollment">👥 {{ district.enrollment }}</span>
+          <span class="badge badge--ratio">👨‍🏫 {{ district.studentTeacherRatio }}</span>
+        </div>
+      </div>
+
+      <div class="district-profile__body">
+        <div class="district-profile__main">
+          <p>{{ district.description }}</p>
+
+          <h4>Notable Programs</h4>
+          <ul class="program-list">
+            {% for program in district.notablePrograms %}
+            <li>{{ program }}</li>
+            {% endfor %}
+          </ul>
+
+          <h4>Communities Served</h4>
+          <div class="tag-list">
+            {% for community in district.communities %}
+            <span class="tag">{{ community }}</span>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="district-profile__stats">
+          <div class="district-stat">
+            <span class="district-stat__label">Enrollment</span>
+            <span class="district-stat__value">{{ district.enrollment }}</span>
+          </div>
+          <div class="district-stat">
+            <span class="district-stat__label">Student:Teacher Ratio</span>
+            <span class="district-stat__value">{{ district.studentTeacherRatio }}</span>
+          </div>
+          <div class="district-stat">
+            <span class="district-stat__label">Elementary Schools</span>
+            <span class="district-stat__value">{{ district.campuses.elementary }}</span>
+          </div>
+          <div class="district-stat">
+            <span class="district-stat__label">Middle Schools</span>
+            <span class="district-stat__value">{{ district.campuses.middle }}</span>
+          </div>
+          <div class="district-stat">
+            <span class="district-stat__label">High Schools</span>
+            <span class="district-stat__value">{{ district.campuses.high }}</span>
+          </div>
+          <div class="district-stat">
+            <span class="district-stat__label">Growth Status</span>
+            <span class="district-stat__value">{{ district.growthStatus }}</span>
+          </div>
+          {% if district.website %}
+          <a href="{{ district.website }}" target="_blank" rel="noopener" class="btn btn--sm btn--outline district-website-btn">Official Website →</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <h4>District Highlights</h4>
+      <ul class="highlight-list highlight-list--schools">
+        {% for highlight in district.highlights %}
+        <li>✓ {{ highlight }}</li>
+        {% endfor %}
+      </ul>
+    </article>
+
+    {% if loop.index == 3 %}
+    {% set adType = "rectangle" %}
+    {% include "ad-unit.njk" %}
+    {% endif %}
+
+    {% endfor %}
+  </section>
+
+  <!-- Resources -->
+  <section class="content-section bg-light-pad">
+    <h2>School Research Resources</h2>
+    <div class="resource-grid">
+      <a href="https://greatschools.org" target="_blank" rel="noopener" class="resource-card">
+        <h3>GreatSchools.org</h3>
+        <p>School ratings, test scores, and parent reviews for every campus</p>
+        <span class="resource-card__cta">Visit Site →</span>
+      </a>
+      <a href="https://niche.com/k12/search/best-school-districts/c/kaufman-county-tx/" target="_blank" rel="noopener" class="resource-card">
+        <h3>Niche.com</h3>
+        <p>Independent district rankings, grades, and family reviews</p>
+        <span class="resource-card__cta">Visit Site →</span>
+      </a>
+      <a href="https://tealprod.tea.state.tx.us/tea.askted.web/Forms/Home.aspx" target="_blank" rel="noopener" class="resource-card">
+        <h3>Texas TEA Locator</h3>
+        <p>Official Texas Education Agency district boundary lookup by address</p>
+        <span class="resource-card__cta">Look Up Address →</span>
+      </a>
+      <a href="https://rptsvr1.tea.texas.gov/perfreport/account/" target="_blank" rel="noopener" class="resource-card">
+        <h3>TEA Accountability</h3>
+        <p>Official Texas accountability ratings for every district and campus</p>
+        <span class="resource-card__cta">View Ratings →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Bottom ad -->
+  {% set adType = "rectangle" %}
+  {% include "ad-unit.njk" %}
+
+</div>

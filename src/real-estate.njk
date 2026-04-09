@@ -1,0 +1,177 @@
+---
+layout: base.njk
+title: "Kaufman County Real Estate - Market Guide & Community Listings"
+description: "Complete Kaufman County real estate guide. Market trends, median prices by city, master-planned communities, top builders, and tips for buying new construction in Forney, Heath, Terrell and more."
+canonicalUrl: "/real-estate/"
+---
+
+<div class="page-hero page-hero--real-estate">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> → Real Estate</div>
+    <h1 class="page-title">Kaufman County Real Estate</h1>
+    <p class="page-subtitle">Market overview, community guides, builder comparisons, and expert tips for buying in one of Texas's hottest growth markets.</p>
+  </div>
+</div>
+
+<div class="container page-container">
+
+  <!-- Market Overview Stats -->
+  <section class="content-section">
+    <h2>Market Overview <span class="year-tag">{{ realEstate.lastUpdated }}</span></h2>
+    <div class="market-stats-grid">
+      <div class="market-stat-card">
+        <div class="market-stat-card__icon">💲</div>
+        <div class="market-stat-card__value">${{ realEstate.marketOverview.medianSalePrice | formatNumber }}</div>
+        <div class="market-stat-card__label">Median Sale Price</div>
+        <div class="market-stat-card__change {% if realEstate.marketOverview.medianPriceChange < 0 %}change--down{% else %}change--up{% endif %}">
+          {{ realEstate.marketOverview.medianPriceChange }}% YoY
+        </div>
+      </div>
+      <div class="market-stat-card">
+        <div class="market-stat-card__icon">📅</div>
+        <div class="market-stat-card__value">{{ realEstate.marketOverview.avgDaysOnMarket }}</div>
+        <div class="market-stat-card__label">Avg Days on Market</div>
+      </div>
+      <div class="market-stat-card">
+        <div class="market-stat-card__icon">📊</div>
+        <div class="market-stat-card__value">{{ realEstate.marketOverview.listToSaleRatio }}%</div>
+        <div class="market-stat-card__label">List-to-Sale Ratio</div>
+      </div>
+      <div class="market-stat-card">
+        <div class="market-stat-card__icon">🏗️</div>
+        <div class="market-stat-card__value">{{ realEstate.marketOverview.marketStatus }}</div>
+        <div class="market-stat-card__label">Market Status</div>
+      </div>
+    </div>
+    <p class="market-note">{{ realEstate.marketOverview.inventory }}</p>
+  </section>
+
+  <!-- Ad Unit -->
+  {% set adType = "leaderboard" %}
+  {% include "ad-unit.njk" %}
+
+  <!-- Prices by City -->
+  <section class="content-section">
+    <h2>Home Prices by City</h2>
+    <div class="table-scroll">
+      <table class="comparison-table comparison-table--full">
+        <thead>
+          <tr>
+            <th>City / Area</th>
+            <th>Median Price</th>
+            <th>Price Range</th>
+            <th>Avg Sq Ft</th>
+            <th>Price / Sq Ft</th>
+            <th>School District</th>
+            <th>Market Trend</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for city in realEstate.byCity %}
+          <tr>
+            <td><strong>{{ city.city }}</strong></td>
+            <td>${{ city.medianPrice | formatNumber }}</td>
+            <td>{{ city.priceRange }}</td>
+            <td>{{ city.avgSqFt | formatNumber }} sq ft</td>
+            <td>${{ city.pricePerSqFt }}/sqft</td>
+            <td>{{ city.schoolDistrict }}</td>
+            <td><span class="trend-badge trend-badge--{{ city.marketTrend | lower | replace(' ', '-') }}">{{ city.marketTrend }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Master-Planned Communities -->
+  <section class="content-section">
+    <h2>Master-Planned Communities</h2>
+    <p class="lead">Kaufman County is home to some of North Texas's most impressive master-planned communities. Here are the top developments:</p>
+
+    <div class="community-grid">
+      {% for community in realEstate.masterPlannedCommunities %}
+      <div class="community-card">
+        <div class="community-card__header">
+          <h3 class="community-card__name">{{ community.name }}</h3>
+          <span class="community-card__city">{{ community.city }}</span>
+        </div>
+        <div class="community-card__price">{{ community.priceRange }}</div>
+        <div class="community-card__builders">
+          <strong>Builders:</strong> {{ community.builders | join(", ") }}
+        </div>
+        {% if community.homesites %}
+        <div class="community-card__size">{{ community.homesites }} homesites</div>
+        {% endif %}
+        <div class="community-card__amenities">
+          {% for amenity in community.amenities %}
+          <span class="amenity-tag">{{ amenity }}</span>
+          {% endfor %}
+        </div>
+        <div class="community-card__status status--{{ community.status | lower | replace(' ', '-') }}">{{ community.status }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Ad Unit - mid page -->
+  {% set adType = "rectangle" %}
+  {% include "ad-unit.njk" %}
+
+  <!-- Top Builders -->
+  <section class="content-section">
+    <h2>Major Home Builders Active in Kaufman County</h2>
+    <div class="builder-grid">
+      {% for builder in realEstate.topBuilders %}
+      <div class="builder-card">
+        <h3 class="builder-card__name">{{ builder.name }}</h3>
+        <div class="builder-card__price">{{ builder.priceRange }}</div>
+        <p class="builder-card__description">{{ builder.styleDescription }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Buying Tips -->
+  <section class="content-section bg-light-pad">
+    <h2>Tips for Buying in Kaufman County</h2>
+    <div class="tips-list">
+      {% for tip in realEstate.buyingTips %}
+      <div class="tip-card">
+        <div class="tip-card__number">{{ loop.index }}</div>
+        <div class="tip-card__content">{{ tip }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- External Resources -->
+  <section class="content-section">
+    <h2>Real Estate Research Tools</h2>
+    <div class="resource-grid">
+      <a href="https://www.zillow.com/forney-tx/" target="_blank" rel="noopener" class="resource-card">
+        <h3>Zillow — Forney</h3>
+        <p>Current listings, Zestimate values, market trends</p>
+        <span class="resource-card__cta">Search Homes →</span>
+      </a>
+      <a href="https://www.redfin.com/city/6729/TX/Forney" target="_blank" rel="noopener" class="resource-card">
+        <h3>Redfin — Kaufman County</h3>
+        <p>MLS data, price history, neighborhood stats</p>
+        <span class="resource-card__cta">View Market →</span>
+      </a>
+      <a href="https://www.newhomesource.com/find/homes/texas/kaufman-county" target="_blank" rel="noopener" class="resource-card">
+        <h3>NewHomeSource</h3>
+        <p>New construction communities and builder inventory</p>
+        <span class="resource-card__cta">Find New Homes →</span>
+      </a>
+      <a href="https://www.har.com/search/forsale?county=kaufman" target="_blank" rel="noopener" class="resource-card">
+        <h3>HAR.com</h3>
+        <p>Houston Association of Realtors — comprehensive Texas MLS</p>
+        <span class="resource-card__cta">Browse HAR →</span>
+      </a>
+    </div>
+  </section>
+
+  {% set adType = "leaderboard" %}
+  {% include "ad-unit.njk" %}
+
+</div>

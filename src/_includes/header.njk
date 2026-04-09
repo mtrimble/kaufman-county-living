@@ -1,0 +1,64 @@
+<header class="site-header">
+  <!-- Top announcement bar -->
+  <div class="header-topbar">
+    <div class="container header-topbar__inner">
+      <span>📍 Kaufman County's #1 Relocation & Community Guide</span>
+      <span class="header-topbar__right">🔄 Updated Every 2 Days · <a href="/news/">Latest Local News</a></span>
+    </div>
+  </div>
+
+  <!-- Main navigation -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container navbar__inner">
+
+      <!-- Logo -->
+      <a href="/" class="navbar__logo" aria-label="Kaufman County Living Home">
+        <span class="navbar__logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="28" height="28" aria-hidden="true">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </span>
+        <div class="navbar__logo-text">
+          <span class="navbar__logo-name">Kaufman County Living</span>
+          <span class="navbar__logo-tagline">Your Complete Guide to KCTx</span>
+        </div>
+      </a>
+
+      <!-- Mobile hamburger -->
+      <button id="nav-toggle" class="navbar__toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-menu">
+        <span class="navbar__toggle-bar"></span>
+        <span class="navbar__toggle-bar"></span>
+        <span class="navbar__toggle-bar"></span>
+      </button>
+
+      <!-- Nav links -->
+      <ul id="nav-menu" class="nav-menu" role="list">
+        <li class="nav-menu__item">
+          <a href="/" class="nav-menu__link {% if page.url == '/' %}nav-menu__link--active{% endif %}">Home</a>
+        </li>
+        <li class="nav-menu__item">
+          <a href="/news/" class="nav-menu__link {% if '/news' in page.url %}nav-menu__link--active{% endif %}">News</a>
+        </li>
+        <li class="nav-menu__item">
+          <a href="/neighborhoods/" class="nav-menu__link {% if '/neighborhoods' in page.url %}nav-menu__link--active{% endif %}">Neighborhoods</a>
+        </li>
+        <li class="nav-menu__item">
+          <a href="/schools/" class="nav-menu__link {% if '/schools' in page.url %}nav-menu__link--active{% endif %}">Schools</a>
+        </li>
+        <li class="nav-menu__item">
+          <a href="/real-estate/" class="nav-menu__link {% if '/real-estate' in page.url %}nav-menu__link--active{% endif %}">Real Estate</a>
+        </li>
+        <li class="nav-menu__item">
+          <a href="/cost-of-living/" class="nav-menu__link {% if '/cost-of-living' in page.url %}nav-menu__link--active{% endif %}">Cost of Living</a>
+        </li>
+        <li class="nav-menu__item">
+          <a href="/things-to-do/" class="nav-menu__link {% if '/things-to-do' in page.url %}nav-menu__link--active{% endif %}">Things To Do</a>
+        </li>
+        <li class="nav-menu__item">
+          <a href="/faq/" class="nav-menu__link nav-menu__link--highlight {% if '/faq' in page.url %}nav-menu__link--active{% endif %}">FAQ</a>
+        </li>
+      </ul>
+
+    </div>
+  </nav>
+</header>

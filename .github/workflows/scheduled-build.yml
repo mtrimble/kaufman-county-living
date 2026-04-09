@@ -1,0 +1,16 @@
+name: Scheduled Site Rebuild
+
+on:
+  schedule:
+    # Every 2 days at 6:00 AM UTC (1:00 AM CST)
+    - cron: '0 6 */2 * *'
+  workflow_dispatch: # Allow manual trigger from GitHub UI
+
+jobs:
+  trigger-netlify-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Netlify Build Hook
+        run: |
+          curl -s -X POST "${{ secrets.NETLIFY_BUILD_HOOK_URL }}"
+          echo "Build triggered at $(date)"

@@ -1,0 +1,43 @@
+{# Ad Unit Include
+   Usage: {% set adType = "leaderboard" %}{% include "ad-unit.njk" %}
+   Types: leaderboard (728x90), rectangle (336x280), sidebar (300x250), square (250x250)
+   Replace ca-pub-XXXXXXXXXXXXXXXXX with your real AdSense publisher ID
+   Replace each data-ad-slot value with your actual ad slot IDs from AdSense
+#}
+{% if adType == "leaderboard" %}
+<div class="ad-unit ad-unit--leaderboard" aria-label="Advertisement">
+  <div class="ad-unit__label">Advertisement</div>
+  <ins class="adsbygoogle"
+    style="display:block"
+    data-ad-client="ca-pub-XXXXXXXXXXXXXXXXX"
+    data-ad-slot="1111111111"
+    data-ad-format="auto"
+    data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+{% elif adType == "sidebar" %}
+<div class="ad-unit ad-unit--sidebar" aria-label="Advertisement">
+  <div class="ad-unit__label">Advertisement</div>
+  <ins class="adsbygoogle"
+    style="display:block"
+    data-ad-client="ca-pub-XXXXXXXXXXXXXXXXX"
+    data-ad-slot="2222222222"
+    data-ad-format="auto"
+    data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+{% else %}
+{# Default: rectangle #}
+<div class="ad-unit ad-unit--rectangle" aria-label="Advertisement">
+  <div class="ad-unit__label">Advertisement</div>
+  <ins class="adsbygoogle"
+    style="display:block"
+    data-ad-client="ca-pub-XXXXXXXXXXXXXXXXX"
+    data-ad-slot="3333333333"
+    data-ad-format="auto"
+    data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+{% endif %}

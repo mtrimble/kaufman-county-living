@@ -1,0 +1,157 @@
+---
+layout: base.njk
+title: "Kaufman County Neighborhoods - Complete Community Guide"
+description: "Detailed guides to every neighborhood and community in Kaufman County, TX. Compare Forney, Heath, Terrell, Kaufman, Sunnyvale, Crandall and more. Home prices, schools, commute times and community character."
+canonicalUrl: "/neighborhoods/"
+---
+
+<div class="page-hero page-hero--neighborhoods">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> → Neighborhoods</div>
+    <h1 class="page-title">Kaufman County Neighborhood Guide</h1>
+    <p class="page-subtitle">From lakefront luxury in Heath to master-planned affordability in Forney — find the community that fits your life.</p>
+  </div>
+</div>
+
+<div class="container page-container">
+
+  <!-- Quick Compare Table -->
+  <section class="compare-section">
+    <h2 class="section__title">Quick Community Comparison</h2>
+    <div class="table-scroll">
+      <table class="comparison-table comparison-table--full">
+        <thead>
+          <tr>
+            <th>Community</th>
+            <th>Median Home Price</th>
+            <th>School District</th>
+            <th>Rating</th>
+            <th>Distance to Dallas</th>
+            <th>Best For</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for hood in neighborhoods %}
+          <tr>
+            <td><a href="#{{ hood.slug }}" class="table-link">{{ hood.name }}</a></td>
+            <td><strong>${{ hood.medianHomePrice | formatNumber }}</strong></td>
+            <td>{{ hood.schoolDistrict }}</td>
+            <td>
+              <span class="rating-dot rating-dot--{{ hood.schoolRating }}">{{ hood.schoolRating }}/10</span>
+            </td>
+            <td>{{ hood.distanceToDallas }}</td>
+            <td>{{ hood.bestFor }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- AD UNIT - after compare table -->
+  {% set adType = "leaderboard" %}
+  {% include "ad-unit.njk" %}
+
+  <!-- Detailed neighborhood profiles -->
+  <section class="neighborhood-profiles">
+    {% for hood in neighborhoods %}
+    <article class="neighborhood-profile" id="{{ hood.slug }}">
+      <div class="neighborhood-profile__header">
+        <div class="neighborhood-profile__header-content">
+          <div class="neighborhood-profile__vibe">{{ hood.vibe }}</div>
+          <h2 class="neighborhood-profile__name">{{ hood.name }}</h2>
+          <p class="neighborhood-profile__tagline">{{ hood.tagline }}</p>
+        </div>
+        <div class="neighborhood-profile__price-badge">
+          <div class="price-badge">
+            <span class="price-badge__range">{{ hood.priceRange }}</span>
+            <span class="price-badge__label">Typical Price Range</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="neighborhood-profile__body">
+        <div class="neighborhood-profile__main">
+          <p class="neighborhood-profile__description">{{ hood.description }}</p>
+
+          {% if hood.notableCommunities and hood.notableCommunities.length > 0 %}
+          <div class="subsection">
+            <h3>Notable Communities & Subdivisions</h3>
+            <div class="tag-list">
+              {% for community in hood.notableCommunities %}
+              <span class="tag tag--community">{{ community }}</span>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+
+          <div class="subsection">
+            <h3>Highlights</h3>
+            <ul class="highlight-list">
+              {% for h in hood.highlights %}
+              <li>✓ {{ h }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+
+        <div class="neighborhood-profile__stats">
+          <div class="stat-card">
+            <div class="stat-card__label">Population</div>
+            <div class="stat-card__value">{{ hood.population }}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">School District</div>
+            <div class="stat-card__value">{{ hood.schoolDistrict }}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">School Rating</div>
+            <div class="stat-card__value">{{ hood.schoolRating }}/10</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Distance to Dallas</div>
+            <div class="stat-card__value">{{ hood.distanceToDallas }}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Commute Time</div>
+            <div class="stat-card__value">{{ hood.commuteTime }}</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__label">Property Tax Rate</div>
+            <div class="stat-card__value">{{ hood.propertyTaxRate }}</div>
+          </div>
+          <div class="stat-card stat-card--wide">
+            <div class="stat-card__label">Best For</div>
+            <div class="stat-card__value stat-card__value--small">{{ hood.bestFor }}</div>
+          </div>
+        </div>
+      </div>
+
+      {% if loop.index == 3 %}
+      <!-- Mid-page ad after 3rd neighborhood -->
+      {% set adType = "rectangle" %}
+      {% include "ad-unit.njk" %}
+      {% endif %}
+
+    </article>
+    {% endfor %}
+  </section>
+
+  <!-- Bottom ad -->
+  {% set adType = "leaderboard" %}
+  {% include "ad-unit.njk" %}
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-section__content">
+      <h2>Ready to Find Your Kaufman County Home?</h2>
+      <p>Use our guides to narrow down your neighborhood, then explore the real estate market to find homes in your budget.</p>
+      <div class="cta-section__actions">
+        <a href="/real-estate/" class="btn btn--primary">Browse Real Estate</a>
+        <a href="/schools/" class="btn btn--secondary">Compare Schools</a>
+        <a href="/cost-of-living/" class="btn btn--secondary">Cost of Living</a>
+      </div>
+    </div>
+  </section>
+
+</div>

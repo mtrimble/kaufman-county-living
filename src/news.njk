@@ -1,0 +1,198 @@
+---
+layout: base.njk
+title: "Kaufman County News - Latest Headlines & Local Stories"
+description: "The latest news from Kaufman County and Forney, Texas. Auto-updated every 2 days from local and regional sources covering Forney, Terrell, Heath, Kaufman, and the surrounding area."
+canonicalUrl: "/news/"
+---
+
+<div class="page-hero page-hero--news">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> → News</div>
+    <h1 class="page-title">Kaufman County News</h1>
+    <p class="page-subtitle">Aggregated from local and regional sources. Updated automatically every 2 days.</p>
+    <div class="news-meta-bar">
+      <span class="news-meta-bar__item">🕒 Last updated: <strong>{{ buildDate | readableDate }}</strong></span>
+      <span class="news-meta-bar__item">📰 Sources: Google News, Local Papers, TV Affiliates</span>
+    </div>
+  </div>
+</div>
+
+<div class="container page-container">
+  <div class="content-sidebar-layout">
+
+    <!-- MAIN CONTENT -->
+    <main class="content-main">
+
+      <!-- Category filter tabs -->
+      <div class="category-tabs">
+        <button class="category-tab active" data-category="all">All News</button>
+        <button class="category-tab" data-category="general">General</button>
+        <button class="category-tab" data-category="real-estate">Real Estate</button>
+        <button class="category-tab" data-category="schools">Schools</button>
+        <button class="category-tab" data-category="public-safety">Public Safety</button>
+        <button class="category-tab" data-category="infrastructure">Roads & Infrastructure</button>
+        <button class="category-tab" data-category="business">Business</button>
+        <button class="category-tab" data-category="events">Events</button>
+      </div>
+
+      <!-- AD UNIT - Top of news feed -->
+      {% set adType = "leaderboard" %}
+      {% include "ad-unit.njk" %}
+
+      {% if news and news.length > 0 %}
+
+      <!-- TOP STORY (most recent) -->
+      {% set topStory = news[0] %}
+      <article class="news-feature" data-category="{{ topStory.category }}">
+        <div class="news-feature__category-tag">{{ topStory.category | replace("-", " ") | upper }}</div>
+        <h2 class="news-feature__title">
+          <a href="{{ topStory.link }}" target="_blank" rel="noopener noreferrer">{{ topStory.title }}</a>
+        </h2>
+        {% if topStory.summary %}
+        <p class="news-feature__summary">{{ topStory.summary | striptags | truncate(250) }}</p>
+        {% endif %}
+        <div class="news-feature__meta">
+          <span class="news-source">📰 {{ topStory.source }}</span>
+          <span class="news-date">🕒 {{ topStory.pubDate | readableDate }}</span>
+          <a href="{{ topStory.link }}" target="_blank" rel="noopener noreferrer" class="news-readmore">Read Full Story →</a>
+        </div>
+      </article>
+
+      <!-- NEWS LIST -->
+      <div class="news-list" id="news-list">
+        {% for item in news | slice(1) %}
+        <article class="news-list-item" data-category="{{ item.category }}">
+          <div class="news-list-item__content">
+            <div class="news-list-item__category">{{ item.category | replace("-", " ") | title }}</div>
+            <h3 class="news-list-item__title">
+              <a href="{{ item.link }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
+            </h3>
+            {% if item.summary %}
+            <p class="news-list-item__summary">{{ item.summary | striptags | truncate(160) }}</p>
+            {% endif %}
+            <div class="news-list-item__meta">
+              <span>{{ item.source }}</span>
+              <span>{{ item.pubDate | readableDate }}</span>
+            </div>
+          </div>
+          <div class="news-list-item__action">
+            <a href="{{ item.link }}" target="_blank" rel="noopener noreferrer" class="btn btn--sm btn--outline">Read →</a>
+          </div>
+        </article>
+
+        <!-- AD unit every 10 articles -->
+        {% if loop.index == 10 %}
+        {% set adType = "rectangle" %}
+        {% include "ad-unit.njk" %}
+        {% endif %}
+
+        {% endfor %}
+      </div>
+
+      {% else %}
+      <div class="notice notice--info">
+        <h3>No News Articles Available</h3>
+        <p>News articles are fetched from RSS feeds during the site build process. If you're seeing this message during local development, the RSS feeds may not have loaded.</p>
+        <p>In production (on Netlify), news is fetched automatically every time the site rebuilds (every 2 days).</p>
+        <h4>News Sources We Track:</h4>
+        <ul>
+          <li><a href="https://news.google.com/search?q=Kaufman+County+Texas" target="_blank">Google News — Kaufman County</a></li>
+          <li><a href="https://news.google.com/search?q=Forney+Texas" target="_blank">Google News — Forney TX</a></li>
+          <li><a href="https://kaufmanherald.com" target="_blank">Kaufman Herald</a></li>
+          <li><a href="https://forneymessenger.com" target="_blank">Forney Messenger</a></li>
+          <li><a href="https://communityimpact.com" target="_blank">Community Impact — Forney</a></li>
+        </ul>
+      </div>
+      {% endif %}
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="content-sidebar">
+
+      <!-- Ad Unit - Sidebar -->
+      {% set adType = "sidebar" %}
+      {% include "ad-unit.njk" %}
+
+      <!-- News by Category Widget -->
+      <div class="sidebar-widget">
+        <h3 class="sidebar-widget__title">Browse by Topic</h3>
+        <ul class="category-link-list">
+          <li><a href="#" class="category-filter-link" data-category="real-estate">🏠 Real Estate</a></li>
+          <li><a href="#" class="category-filter-link" data-category="schools">🎓 Schools & Education</a></li>
+          <li><a href="#" class="category-filter-link" data-category="public-safety">🚔 Public Safety</a></li>
+          <li><a href="#" class="category-filter-link" data-category="infrastructure">🛣️ Roads & Infrastructure</a></li>
+          <li><a href="#" class="category-filter-link" data-category="business">💼 Business & Development</a></li>
+          <li><a href="#" class="category-filter-link" data-category="events">🎉 Community Events</a></li>
+          <li><a href="#" class="category-filter-link" data-category="all">📰 Show All</a></li>
+        </ul>
+      </div>
+
+      <!-- News Sources Widget -->
+      <div class="sidebar-widget">
+        <h3 class="sidebar-widget__title">News Sources</h3>
+        <p class="sidebar-widget__text">We aggregate news from Google News and local publications covering Kaufman County.</p>
+        <ul class="source-list">
+          <li><a href="https://kaufmanherald.com" target="_blank" rel="noopener">Kaufman Herald</a></li>
+          <li><a href="https://forneymessenger.com" target="_blank" rel="noopener">Forney Messenger</a></li>
+          <li><a href="https://communityimpact.com" target="_blank" rel="noopener">Community Impact</a></li>
+          <li><a href="https://wfaa.com" target="_blank" rel="noopener">WFAA (ABC 8 DFW)</a></li>
+          <li><a href="https://nbcdfw.com" target="_blank" rel="noopener">NBC 5 DFW</a></li>
+          <li><a href="https://dallasnews.com" target="_blank" rel="noopener">Dallas Morning News</a></li>
+        </ul>
+      </div>
+
+      <!-- Quick Links Widget -->
+      <div class="sidebar-widget sidebar-widget--cta">
+        <h3 class="sidebar-widget__title">Planning a Move?</h3>
+        <ul class="sidebar-nav-list">
+          <li><a href="/neighborhoods/">🗺️ Neighborhood Guide</a></li>
+          <li><a href="/schools/">🎓 School Districts</a></li>
+          <li><a href="/real-estate/">🏠 Real Estate Market</a></li>
+          <li><a href="/cost-of-living/">💰 Cost of Living</a></li>
+          <li><a href="/commute/">🚗 Commute Guide</a></li>
+          <li><a href="/faq/">❓ FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- Second sidebar ad -->
+      {% set adType = "rectangle" %}
+      {% include "ad-unit.njk" %}
+
+    </aside>
+  </div>
+</div>
+
+<!-- Category filter JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const tabs = document.querySelectorAll('.category-tab');
+  const filterLinks = document.querySelectorAll('.category-filter-link');
+  const articles = document.querySelectorAll('[data-category]');
+
+  function filterByCategory(category) {
+    articles.forEach(article => {
+      if (category === 'all' || article.dataset.category === category) {
+        article.style.display = '';
+      } else {
+        article.style.display = 'none';
+      }
+    });
+    tabs.forEach(t => {
+      t.classList.toggle('active', t.dataset.category === category);
+    });
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => filterByCategory(tab.dataset.category));
+  });
+
+  filterLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      filterByCategory(link.dataset.category);
+      document.querySelector('.news-list').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+});
+</script>
